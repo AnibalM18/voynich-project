@@ -1,0 +1,142 @@
+import math
+from pathlib import Path
+import torch
+import torch.nn as nn
+from torch.nn import functional as F
+
+# --- 1. Hyperparameters ---
+DATA_PATH = Path("data/processed/voynich_clean.txt")
+BATCH_SIZE = 64
+BLOCK_SIZE = 64      # Context length: how many previous characters the model can see
+MAX_ITERS = 1500     # Training steps
+EVAL_INTERVAL = 250
+LEARNING_RATE = 3e-4
+N_EMBD = 128         # Embedding size
+N_HEAD = 4           # Attention heads
+N_LAYER = 3          # Transformer layers
+DROPOUT = 0.2
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+
+torch.manual_seed(42)
+
+# --- 2. Load and tokenize the text (one token per character) ---
+text = DATA_PATH.read_text(encoding="utf-8")
+chars = sorted(list(set(text)))
+vocab_size = len(chars)
+
+stoi = {ch: i for i, ch in enumerate(chars)}
+itos = {i: ch for i, ch in enumerate(chars)}
+encode = lambda s: [stoi[c] for c in s]
+decode = lambda l: "".join([itos[i] for i in l])
+
+data = torch.tensor(encode(text), dtype=torch.long)
+
+# 90% for training, 10% for validation
+n = int(0.9 * len(data))
+train_data = data[:n]
+val_data = data[n:]
+
+def get_batch(split):
+    d = train_data if split == "train" else val_data
+    ix = torch.randint(len(d) - BLOCK_SIZE, (BATCH_SIZE,))
+    x = torch.stack([d[i : i + BLOCK_SIZE] for i in ix])
+    y = torch.stack([d[i + 1 : i + BLOCK_SIZE + 1] for i in ix])  # same window, shifted by one
+    return x.to(DEVICE), y.to(DEVICE)
+
+# --- 3. Mini-Transformer architecture ---
+class TransformerBlock(nn.Module):
+    def __init__(self, n_embd, n_head, dropout):
+        super().__init__()
+        self.ln1 = nn.LayerNorm(n_embd)
+        self.attn = nn.MultiheadAttention(n_embd, n_head, dropout=dropout, batch_first=True)
+        self.ln2 = nn.LayerNorm(n_embd)
+        self.ffwd = nn.Sequential(
+            nn.Linear(n_embd, 4 * n_embd),
+            nn.GELU(),
+            nn.Linear(4 * n_embd, n_embd),
+            nn.Dropout(dropout),
+        )
+
+    def forward(self, x, causal_mask):
+        # Causal self-attention: each position only looks at earlier characters
+        x_norm = self.ln1(x)
+        attn_out, _ = self.attn(x_norm, x_norm, x_norm, attn_mask=causal_mask, need_weights=False)
+        x = x + attn_out
+        x = x + self.ffwd(self.ln2(x))
+        return x
+
+class MiniVoynichGPT(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.token_emb = nn.Embedding(vocab_size, N_EMBD)
+        self.pos_emb = nn.Embedding(BLOCK_SIZE, N_EMBD)
+        self.blocks = nn.ModuleList([TransformerBlock(N_EMBD, N_HEAD, DROPOUT) for _ in range(N_LAYER)])
+        self.ln_f = nn.LayerNorm(N_EMBD)
+        self.lm_head = nn.Linear(N_EMBD, vocab_size)
+
+    def forward(self, idx, targets=None):
+        B, T = idx.shape
+        pos = torch.arange(T, device=idx.device)
+        x = self.token_emb(idx) + self.pos_emb(pos)
+
+        # Upper-triangular mask: True marks the future positions that are blocked
+        causal_mask = torch.triu(torch.ones(T, T, device=idx.device), diagonal=1).bool()
+        for block in self.blocks:
+            x = block(x, causal_mask)
+
+        x = self.ln_f(x)
+        logits = self.lm_head(x)
+
+        loss = None
+        if targets is not None:
+            loss = F.cross_entropy(logits.view(B * T, vocab_size), targets.view(B * T))
+        return logits, loss
+
+    @torch.no_grad()
+    def generate(self, idx, max_new_tokens):
+        self.eval()
+        for _ in range(max_new_tokens):
+            idx_cond = idx[:, -BLOCK_SIZE:]  # crop to the last BLOCK_SIZE characters
+            logits, _ = self(idx_cond)
+            probs = F.softmax(logits[:, -1, :], dim=-1)  # only the last position matters
+            next_id = torch.multinomial(probs, num_samples=1)
+            idx = torch.cat((idx, next_id), dim=1)
+        self.train()
+        return idx
+
+# --- 4. Evaluation and training ---
+@torch.no_grad()
+def estimate_loss(model, eval_iters=50):
+    out = {}
+    model.eval()
+    for split in ["train", "val"]:
+        losses = torch.zeros(eval_iters)
+        for k in range(eval_iters):
+            X, Y = get_batch(split)
+            _, loss = model(X, Y)
+            losses[k] = loss.item()
+        out[split] = losses.mean().item()
+    model.train()
+    return out
+
+if __name__ == "__main__":
+    print(f"Training on: {DEVICE} | Vocabulary: {vocab_size} unique characters")
+    model = MiniVoynichGPT().to(DEVICE)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)
+
+    for step in range(MAX_ITERS + 1):
+        if step % EVAL_INTERVAL == 0:
+            losses = estimate_loss(model)
+            val_bpc = losses["val"] / math.log(2)  # nats -> bits per character
+            print(f"Step {step:4d} | Train Loss: {losses['train']:.4f} | Val Loss: {losses['val']:.4f} | Val BPC: {val_bpc:.3f}")
+
+        xb, yb = get_batch("train")
+        _, loss = model(xb, yb)
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        optimizer.step()
+
+    print("\n--- Voynich-style sample generated by Mini-Transformer ---")
+    context = torch.zeros((1, 1), dtype=torch.long, device=DEVICE)  # start from token 0
+    generated = decode(model.generate(context, max_new_tokens=300)[0].tolist())
+    print(generated)
