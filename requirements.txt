@@ -1,0 +1,10 @@
+numpy
+pandas
+matplotlib
+seaborn
+networkx
+scipy
+jupyter
+gensim
+scikit-learn
+nltk
