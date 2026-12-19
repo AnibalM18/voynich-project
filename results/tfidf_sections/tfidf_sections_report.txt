@@ -1,0 +1,39 @@
+VOYNICH MANUSCRIPT — TF-IDF SECTION & FOLIO ANALYSIS REPORT
+====================================================================
+Folios analyzed (≥15 words): 224
+TF-IDF vocabulary size (min_df=2): 2,441
+Mean Intra-Section Folio Similarity: 0.1002
+Mean Inter-Section Folio Similarity: 0.0916
+Thematic Cohesion Ratio (Intra / Inter): 1.09x
+
+--------------------------------------------------------------------
+SECTION: Text-only | Folios: 6 | Tokens: 2,364 | Currier: {'A': 1, 'B': 5}
+  Top TF-IDF Keywords: shedy (0.070), shey (0.068), chedy (0.067), ar (0.066), chdy (0.065), qokar (0.065), ol (0.062), or (0.062), dar (0.061), okar (0.057), dal (0.057), chey (0.055), y (0.054), aiin (0.053), shdy (0.053)
+
+--------------------------------------------------------------------
+SECTION: Herbal | Folios: 128 | Tokens: 11,623 | Currier: {'A': 95, 'B': 32, '?': 1}
+  Top TF-IDF Keywords: daiin (0.078), chol (0.058), chor (0.055), s (0.051), cthy (0.047), dy (0.046), chy (0.044), y (0.044), sho (0.042), shol (0.040), dain (0.039), or (0.038), shor (0.036), dar (0.036), shy (0.035)
+
+--------------------------------------------------------------------
+SECTION: Cosmological | Folios: 10 | Tokens: 1,712 | Currier: {'?': 7, 'B': 3}
+  Top TF-IDF Keywords: ar (0.095), dar (0.059), okeey (0.058), ol (0.057), y (0.056), dal (0.056), oteey (0.052), o (0.050), al (0.050), aiin (0.050), aiir (0.049), am (0.048), sar (0.048), dair (0.047), dy (0.045)
+
+--------------------------------------------------------------------
+SECTION: Stars/Recipes | Folios: 25 | Tokens: 11,705 | Currier: {'A': 2, 'B': 23}
+  Top TF-IDF Keywords: chedy (0.078), qokeedy (0.075), qokaiin (0.074), al (0.072), aiin (0.069), ar (0.066), shedy (0.065), qokeey (0.063), qokain (0.061), l (0.060), okeey (0.056), cheey (0.055), oteedy (0.054), ol (0.054), okaiin (0.053)
+
+--------------------------------------------------------------------
+SECTION: Astronomical | Folios: 8 | Tokens: 887 | Currier: {'?': 8}
+  Top TF-IDF Keywords: okey (0.062), oteey (0.051), daiir (0.050), choteey (0.050), o (0.050), okol (0.050), okeo (0.048), shes (0.044), chteey (0.044), yteody (0.044), dary (0.044), s (0.044), ykeody (0.044), oteeos (0.043), cheo (0.043)
+
+--------------------------------------------------------------------
+SECTION: Zodiac | Folios: 12 | Tokens: 1,326 | Currier: {'?': 12}
+  Top TF-IDF Keywords: oteos (0.100), oteody (0.090), al (0.089), oteey (0.088), ar (0.084), otey (0.076), aiin (0.069), otaly (0.067), oteo (0.063), otar (0.058), otaiin (0.057), okeey (0.055), air (0.052), am (0.050), o (0.049)
+
+--------------------------------------------------------------------
+SECTION: Biological | Folios: 19 | Tokens: 6,410 | Currier: {'B': 19}
+  Top TF-IDF Keywords: shedy (0.130), qol (0.129), qokain (0.125), qokedy (0.120), qokeedy (0.116), chedy (0.115), qokal (0.093), ol (0.092), qokeey (0.080), qokaiin (0.077), qotedy (0.076), lchedy (0.074), sheedy (0.073), shey (0.073), qoky (0.071)
+
+--------------------------------------------------------------------
+SECTION: Pharmaceutical | Folios: 16 | Tokens: 2,617 | Currier: {'A': 16}
+  Top TF-IDF Keywords: qokeol (0.092), okeol (0.084), qokeody (0.072), daiin (0.071), cheol (0.070), s (0.066), ol (0.065), chol (0.062), okol (0.061), qokol (0.058), sheol (0.058), aiin (0.056), chor (0.056), cheor (0.055), qokeey (0.055)
