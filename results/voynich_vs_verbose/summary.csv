@@ -1,0 +1,11 @@
+Book,Vocab_Size,BLOCK_SIZE,Best_Val_BPC,Final_Val_BPC,Stopped_Early,Elapsed_Sec
+Voynich,27,16,1.8877,1.9116,False,30.93
+Voynich,27,32,1.863,1.863,False,31.21
+Voynich,27,64,1.864,1.864,False,30.86
+Voynich,27,128,1.9123,1.9123,False,32.51
+Voynich,27,256,2.0689,2.0762,False,47.45
+Latin Verbose Cipher,22,16,1.6952,1.6952,False,30.06
+Latin Verbose Cipher,22,32,1.6196,1.6196,False,31.06
+Latin Verbose Cipher,22,64,1.6078,1.6078,False,30.9
+Latin Verbose Cipher,22,128,1.6767,1.6767,False,31.86
+Latin Verbose Cipher,22,256,1.7809,1.7809,False,47.45
