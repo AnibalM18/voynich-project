@@ -1,0 +1,41 @@
+Book,Vocab_Size,BLOCK_SIZE,Best_Val_BPC,Final_Val_BPC,Stopped_Early,Elapsed_Sec
+Voynich,27,16,1.8877,1.9116,False,33.4
+Voynich,27,32,1.863,1.863,False,33.15
+Voynich,27,64,1.864,1.864,False,32.08
+Voynich,27,128,1.9123,1.9123,False,33.97
+Voynich,27,256,2.0689,2.0762,False,48.65
+Latin (De Bello Gallico),25,16,2.6945,2.6945,False,31.83
+Latin (De Bello Gallico),25,32,2.6091,2.6091,False,31.52
+Latin (De Bello Gallico),25,64,2.5874,2.5874,False,31.71
+Latin (De Bello Gallico),25,128,2.664,2.664,False,32.76
+Latin (De Bello Gallico),25,256,2.8649,2.8649,False,47.73
+Spanish (El Quijote),26,16,2.7437,2.7437,False,31.2
+Spanish (El Quijote),26,32,2.7066,2.7066,False,33.63
+Spanish (El Quijote),26,64,2.7275,2.7275,False,32.37
+Spanish (El Quijote),26,128,2.7761,2.7761,False,33.85
+Spanish (El Quijote),26,256,3.0224,3.0224,False,47.63
+English (Frankenstein),28,16,2.7681,2.7681,False,31.04
+English (Frankenstein),28,32,2.6665,2.6665,False,32.2
+English (Frankenstein),28,64,2.691,2.691,False,31.77
+English (Frankenstein),28,128,2.7883,2.7883,False,32.82
+English (Frankenstein),28,256,3.1163,3.1163,False,47.83
+Esperanto (Krestomatio),27,16,2.7987,2.7987,False,35.81
+Esperanto (Krestomatio),27,32,2.7056,2.7056,False,36.42
+Esperanto (Krestomatio),27,64,2.7127,2.7127,False,34.33
+Esperanto (Krestomatio),27,128,2.781,2.781,False,33.16
+Esperanto (Krestomatio),27,256,3.052,3.052,False,47.78
+Baseline: Cardan Grille,28,16,0.6964,0.6964,False,30.68
+Baseline: Cardan Grille,28,32,0.4762,0.4762,False,31.48
+Baseline: Cardan Grille,28,64,0.3706,0.3706,False,31.43
+Baseline: Cardan Grille,28,128,0.3585,0.3585,False,32.84
+Baseline: Cardan Grille,28,256,0.4363,0.4363,False,47.82
+Baseline: Latin Homophonic,28,16,3.2407,3.2407,False,30.77
+Baseline: Latin Homophonic,28,32,3.192,3.192,False,31.45
+Baseline: Latin Homophonic,28,64,3.1967,3.1967,False,31.61
+Baseline: Latin Homophonic,28,128,3.2429,3.2429,False,32.61
+Baseline: Latin Homophonic,28,256,3.3895,3.3895,False,47.94
+Baseline: Latin Abbreviated,26,16,2.9456,2.9456,False,30.93
+Baseline: Latin Abbreviated,26,32,2.8942,2.8942,False,31.24
+Baseline: Latin Abbreviated,26,64,2.9055,2.9055,False,32.29
+Baseline: Latin Abbreviated,26,128,2.9515,2.9515,False,32.84
+Baseline: Latin Abbreviated,26,256,3.2005,3.2005,False,49.07
