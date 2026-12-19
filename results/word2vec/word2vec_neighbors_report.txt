@@ -1,0 +1,56 @@
+WORD2VEC NEAREST NEIGHBORS & GEOMETRY REPORT
+=================================================================
+Config: Skip-gram (sg=1), dim=100, window=5, min_count=5, epochs=30, seed=42
+
+=================================================================
+CORPUS: Voynich
+Tokens: 38,210 | Unique: 8,602 | Vocab (≥5): 969
+Mean Global Sim: 0.3246 (±0.1296) | Mean Top-1 Sim: 0.6345 | Mean Top-5 Sim: 0.5856 | Silhouette (k=5): 0.0852
+-----------------------------------------------------------------
+Nearest Neighbors (Top Frequent / Spotlight Words):
+  daiin        -> tcheey (0.79), soiiin (0.78), ksheo (0.78), deey (0.77), koldy (0.76), chory (0.76), an (0.75), dsho (0.75)
+  ol           -> qolkain (0.75), shok (0.73), qor (0.72), orain (0.70), ly (0.70), koldy (0.70), orol (0.70), olsheey (0.69)
+  aiin         -> yteeey (0.72), eees (0.70), oal (0.69), chekaiin (0.69), okary (0.69), ykair (0.69), opor (0.69), alaiin (0.69)
+  chedy        -> cholkaiin (0.82), ltedy (0.81), qolkeedy (0.81), lteedy (0.80), chkedy (0.80), lsheedy (0.80), lched (0.79), sheed (0.79)
+  shedy        -> sheety (0.82), qolkeedy (0.82), lchy (0.81), qolchey (0.80), olkedy (0.79), shedal (0.79), yshedy (0.78), rshedy (0.78)
+  ar           -> oram (0.83), alaiin (0.82), alody (0.81), otear (0.81), lkchdy (0.78), yteeey (0.78), aldy (0.78), chetey (0.78)
+  chol         -> olcheol (0.83), okeoly (0.81), cphol (0.80), ychol (0.80), ykeor (0.80), kchor (0.80), cthom (0.80), cthaiin (0.79)
+  or           -> ols (0.76), por (0.75), yteeey (0.72), aror (0.71), qor (0.71), ary (0.70), oal (0.70), qoar (0.70)
+  chey         -> lain (0.77), ykeeey (0.74), shok (0.73), qokeechy (0.73), lal (0.73), olchy (0.73), cheekey (0.72), orain (0.72)
+  y            -> okeod (0.72), daram (0.72), m (0.71), olkair (0.71), pchey (0.70), qoko (0.69), ykey (0.69), v (0.69)
+  qokeedy      -> shckhedy (0.87), sheety (0.84), shedain (0.83), qolkeedy (0.82), yshedy (0.82), qokeedar (0.82), solchedy (0.81), sheed (0.81)
+  qokain       -> qoly (0.85), qolchedy (0.83), ly (0.83), qokear (0.83), qokan (0.83), schedy (0.82), olshey (0.82), qolchey (0.81)
+
+=================================================================
+CORPUS: Latin (De Bello Gallico)
+Tokens: 20,508 | Unique: 5,670 | Vocab (≥5): 720
+Mean Global Sim: 0.4267 (±0.1513) | Mean Top-1 Sim: 0.7702 | Mean Top-5 Sim: 0.7155 | Silhouette (k=5): 0.1399
+-----------------------------------------------------------------
+Nearest Neighbors (Top Frequent / Spotlight Words):
+  in           -> vero (0.81), rursus (0.81), tertiam (0.80), reciperent (0.80), incensis (0.80), inde (0.79), receperunt (0.79), occupatis (0.78)
+  et           -> maxime (0.85), pervenerunt (0.83), reliqua (0.81), remorum (0.81), opere (0.81), paulatim (0.80), locus (0.80), hi (0.80)
+  ad           -> miserunt (0.83), venerunt (0.82), post (0.81), mittunt (0.81), mittit (0.81), pace (0.81), legatos (0.79), legati (0.77)
+  cum          -> copia (0.84), cohortibus (0.82), labienum (0.81), legatum (0.81), praesertim (0.81), p (0.80), crasso (0.80), t (0.79)
+  quod         -> propterea (0.82), gratia (0.81), helvetii (0.78), nullis (0.77), magis (0.77), sequanos (0.77), fecisset (0.76), illis (0.76)
+  se           -> liberos (0.83), silvas (0.79), ariovistum (0.79), suaque (0.79), an (0.78), seque (0.77), auxilia (0.76), respondit (0.75)
+  ex           -> impetu (0.86), agmen (0.85), aperto (0.85), occupatis (0.85), huc (0.84), interfecto (0.84), aedificiis (0.83), multitudo (0.83)
+  qui          -> proximi (0.84), remis (0.82), secuti (0.82), complures (0.81), rhodanum (0.81), montem (0.80), incolunt (0.79), praedandi (0.79)
+  ut           -> extremum (0.88), has (0.88), ratio (0.88), opinionem (0.88), videbat (0.88), reliquum (0.87), prope (0.87), salutis (0.87)
+  non          -> modo (0.85), solum (0.84), diutius (0.82), poterat (0.81), suum (0.81), possint (0.80), commode (0.80), quin (0.79)
+
+=================================================================
+CORPUS: Baseline: Cardan Grille
+Tokens: 38,210 | Unique: 95 | Vocab (≥5): 95
+Mean Global Sim: 0.3573 (±0.1670) | Mean Top-1 Sim: 0.8354 | Mean Top-5 Sim: 0.8105 | Silhouette (k=5): 0.4084
+-----------------------------------------------------------------
+Nearest Neighbors (Top Frequent / Spotlight Words):
+  qokeis       -> vavuon (0.65), zaarin (0.59), vaarin (0.58), taolol (0.57), saguon (0.57), taolon (0.56), wakomy (0.55), zateiin (0.53)
+  gadoam       -> lakoom (0.83), shtery (0.82), kaeomy (0.81), otyiar (0.81), daaiis (0.76), pabuan (0.72), jaguhy (0.72), zaolhy (0.66)
+  lakoom       -> shtery (0.84), gadoam (0.83), otyiar (0.83), daaiis (0.82), kaeomy (0.81), jaguhy (0.77), pabuan (0.73), qoguhy (0.72)
+  shtery       -> lakoom (0.84), daaiis (0.83), jaguhy (0.82), gadoam (0.82), qoguhy (0.79), otyiar (0.76), kaeomy (0.75), posoaiin (0.73)
+  jaguhy       -> daaiis (0.84), qoguhy (0.84), shtery (0.82), posoaiin (0.82), patein (0.81), lakoom (0.77), daeeaiin (0.76), bateor (0.73)
+  zaolhy       -> pabuan (0.82), waroin (0.81), kaeomy (0.80), qoroam (0.79), valoax (0.76), otyiar (0.75), zaeoiin (0.72), lakoom (0.67)
+  waroin       -> zaolhy (0.81), qoroam (0.79), valoax (0.77), pabuan (0.77), kaeomy (0.75), zaeoiin (0.73), otyiar (0.71), batein (0.70)
+  daeeaiin     -> bateor (0.83), posoaiin (0.83), baquly (0.82), patein (0.80), zaeeez (0.78), qoguhy (0.76), jaguhy (0.76), matein (0.74)
+  zaeoiin      -> valoax (0.82), qoroam (0.81), fodoom (0.80), batein (0.78), gavuis (0.76), waroin (0.73), zaolhy (0.72), matein (0.68)
+  kaeomy       -> otyiar (0.85), pabuan (0.81), gadoam (0.81), lakoom (0.81), zaolhy (0.80), waroin (0.75), shtery (0.75), qoroam (0.67)
