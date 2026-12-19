@@ -1,0 +1,26 @@
+Book,Vocab_Size,BLOCK_SIZE,Best_Val_BPC,Final_Val_BPC,Elapsed_Sec
+Voynich,27,16,1.8703,1.8903,28.99
+Voynich,27,32,1.8295,1.8295,29.72
+Voynich,27,64,1.809,1.809,29.56
+Voynich,27,128,1.8104,1.8229,31.33
+Voynich,27,256,1.8076,1.8076,47.35
+Latin (De Bello Gallico),25,16,2.4057,2.4057,28.87
+Latin (De Bello Gallico),25,32,2.2841,2.2841,29.55
+Latin (De Bello Gallico),25,64,2.2125,2.2125,29.54
+Latin (De Bello Gallico),25,128,2.181,2.181,31.1
+Latin (De Bello Gallico),25,256,2.251,2.251,47.15
+Spanish (El Quijote),26,16,2.5563,2.5563,28.67
+Spanish (El Quijote),26,32,2.4734,2.4734,33.23
+Spanish (El Quijote),26,64,2.4429,2.4429,39.23
+Spanish (El Quijote),26,128,2.4381,2.4381,31.11
+Spanish (El Quijote),26,256,2.6393,2.6393,47.74
+English (Frankenstein),28,16,2.4651,2.4651,29.61
+English (Frankenstein),28,32,2.3553,2.3553,31.05
+English (Frankenstein),28,64,2.3153,2.3153,29.49
+English (Frankenstein),28,128,2.2995,2.2995,36.69
+English (Frankenstein),28,256,2.4243,2.4243,48.22
+Esperanto (Krestomatio),27,16,2.5887,2.5887,30.46
+Esperanto (Krestomatio),27,32,2.4496,2.4496,29.66
+Esperanto (Krestomatio),27,64,2.402,2.402,29.35
+Esperanto (Krestomatio),27,128,2.4139,2.4139,30.83
+Esperanto (Krestomatio),27,256,2.5012,2.5012,47.03

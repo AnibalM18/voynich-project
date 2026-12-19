@@ -7,8 +7,8 @@ from torch.nn import functional as F
 # --- 1. Hyperparameters ---
 DATA_PATH = Path("data/processed/voynich_clean.txt")
 BATCH_SIZE = 64
-BLOCK_SIZE = 64      # Context length: how many previous characters the model can see
-MAX_ITERS = 1500     # Training steps
+BLOCK_SIZE = 256      # Context length: how many previous characters the model can see
+MAX_ITERS = 2500     # Training steps
 EVAL_INTERVAL = 250
 LEARNING_RATE = 3e-4
 N_EMBD = 128         # Embedding size
